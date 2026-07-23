@@ -1,0 +1,80 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+
+const Home = () => {
+  const [searchText, setSearchText] = useState("");
+  const [recipes, setRecipes] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+
+  const findRecipes = () => {
+    if (searchText.trim() === "") return;
+    setLoading(true);
+    setError(false);
+
+    fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${searchText}`)
+      .then((response) => response.json())
+      .then((data) => {
+        setLoading(false);
+        if (data.meals) {
+          setRecipes(data.meals);
+        } else {
+          setRecipes([]);
+          setError(true);
+        }
+      });
+  };
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 py-8">
+      <div className="text-center mb-10">
+        <h1 className="text-4xl md:text-5xl font-extrabold text-teal-600 mb-6 drop-shadow-sm">
+          🍔 My Recipe App
+        </h1>
+        
+        <div className="flex flex-col md:flex-row justify-center items-center gap-3">
+          <input 
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+            placeholder="Write Food name Please (Like: chicken, beef)..." 
+            className="w-full md:w-96 px-5 py-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-400 shadow-sm text-gray-700"
+          />
+          <button 
+            onClick={findRecipes} 
+            className="w-full md:w-auto px-8 py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-full shadow-md transition duration-300 ease-in-out transform hover:-translate-y-1"
+          >
+            Search
+          </button>
+        </div>
+      </div>
+
+      {loading && <h3 className="text-center text-xl font-semibold text-gray-500 animate-pulse">Data ashtese, ektu wait koro... ⏳</h3>}
+      {error && <h3 className="text-center text-xl font-bold text-red-500 bg-red-100 py-3 rounded-lg max-w-md mx-auto">Kono recipe pawa jayni! 😢</h3>}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mt-8">
+        {recipes.map((recipe) => (
+          <div key={recipe.idMeal} className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden border border-gray-100 flex flex-col">
+            <img 
+              src={recipe.strMealThumb} 
+              alt={recipe.strMeal} 
+              className="w-full h-48 object-cover hover:scale-105 transition-transform duration-500" 
+            />
+            <div className="p-5 flex flex-col flex-grow">
+              <h3 className="text-xl font-bold text-gray-800 mb-4 line-clamp-2">{recipe.strMeal}</h3>
+              <div className="mt-auto">
+                <Link 
+                  to={`/recipe/${recipe.idMeal}`} 
+                  className="block text-center px-4 py-2 bg-gray-900 hover:bg-gray-700 text-white font-semibold rounded-lg transition-colors"
+                >
+                  See Details
+                </Link>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Home;
