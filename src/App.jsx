@@ -3,7 +3,6 @@ import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { auth } from './firebase';
 
-// Amader notun components folder theke shob import korchi
 import Login from './components/Login';
 import Home from './components/Home';
 import RecipeDetails from './components/RecipeDetails';
@@ -11,6 +10,10 @@ import ProtectedRoute from './components/ProtectedRoute';
 
 const App = () => {
   const [user, setUser] = useState(null);
+  
+  // 1. Notun: Home er data gulo ekhane (App-e) niye ashlam
+  const [searchText, setSearchText] = useState("");
+  const [recipes, setRecipes] = useState([]);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -53,16 +56,17 @@ const App = () => {
         </nav>
 
         <Routes>
-          <Route path="/" element={<Home />} />
+          {/* 2. Notun: State gulo Home-er bhetor pathiye dilam */}
+          <Route path="/" element={
+            <Home 
+              searchText={searchText} 
+              setSearchText={setSearchText} 
+              recipes={recipes} 
+              setRecipes={setRecipes} 
+            />
+          } />
           <Route path="/login" element={<Login />} />
-          <Route 
-            path="/recipe/:id" 
-            element={
-              <ProtectedRoute user={user}>
-                <RecipeDetails />
-              </ProtectedRoute>
-            } 
-          />
+          <Route path="/recipe/:id" element={<ProtectedRoute user={user}><RecipeDetails /></ProtectedRoute>} />
         </Routes>
         
       </BrowserRouter>

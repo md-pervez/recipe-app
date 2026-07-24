@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-const Home = () => {
-  const [searchText, setSearchText] = useState("");
-  const [recipes, setRecipes] = useState([]);
+// 1. Notun: Bracket-er bhetor data gulo receive korlam
+const Home = ({ searchText, setSearchText, recipes, setRecipes }) => {
+  
+  // Ekhane ager searchText ar recipes er useState line duti kete diyechi, 
+  // karon oigulo ekhon uporer bracket theke asche!
+  
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
 
@@ -24,6 +27,9 @@ const Home = () => {
         }
       });
   };
+
+  
+// ... Baki nicher HTML/Tailwind er code ekdom same thakbe, kono change hobe na
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
