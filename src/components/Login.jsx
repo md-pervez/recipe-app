@@ -18,7 +18,7 @@ const Login = () => {
     if (isLogin) {
       signInWithEmailAndPassword(auth, email, password)
         .then(() => navigate("/"))
-        .catch((err) => setError("Login failed! Email ba password vul ache."));
+        .catch((err) => setError("Login failed! Email or password Wrong."));
     } else {
       createUserWithEmailAndPassword(auth, email, password)
         .then(() => navigate("/"))
@@ -32,7 +32,7 @@ const Login = () => {
         
         <div className="text-center mb-8">
           <h2 className="text-3xl font-extrabold text-gray-900">
-            {isLogin ? "Welcome Back! 👋" : "Notun Account Kholo 🚀"}
+            {isLogin ? "Welcome Back! 👋" : "Creat New Account 🚀"}
           </h2>
           <p className="text-gray-500 mt-2">
             {isLogin ? "Please login First to see  details." : "Free te account khule recipe explore koro."}

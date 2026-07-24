@@ -48,7 +48,7 @@ const Home = () => {
         </div>
       </div>
 
-      {loading && <h3 className="text-center text-xl font-semibold text-gray-500 animate-pulse">Data ashtese, ektu wait koro... ⏳</h3>}
+      {loading && <h3 className="text-center text-xl font-semibold text-gray-500 animate-pulse">Data Comes, Wait Please... ⏳</h3>}
       {error && <h3 className="text-center text-xl font-bold text-red-500 bg-red-100 py-3 rounded-lg max-w-md mx-auto">Kono recipe pawa jayni! 😢</h3>}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mt-8">
