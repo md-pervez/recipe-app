@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-// 1. Notun: Bracket-er bhetor data gulo receive korlam
+// 1. New: Bracket-er bhetor data gulo receive korlam
 const Home = ({ searchText, setSearchText, recipes, setRecipes }) => {
   
-  // Ekhane ager searchText ar recipes er useState line duti kete diyechi, 
-  // karon oigulo ekhon uporer bracket theke asche!
+ 
+
   
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
@@ -27,9 +27,14 @@ const Home = ({ searchText, setSearchText, recipes, setRecipes }) => {
         }
       });
   };
-
+// Notun: Enter button chaple ki hobe tar function
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      findRecipes();
+    }
+  };
   
-// ... Baki nicher HTML/Tailwind er code ekdom same thakbe, kono change hobe na
+// ...Tailwind er code 
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
@@ -42,6 +47,7 @@ const Home = ({ searchText, setSearchText, recipes, setRecipes }) => {
           <input 
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
+            onKeyDown={handleKeyDown} // Notun: ekhane function ta add korlam
             placeholder="Write Food name Please (Like: chicken, beef)..." 
             className="w-full md:w-96 px-5 py-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-400 shadow-sm text-gray-700"
           />

@@ -1,33 +1,54 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-// Notun: Firebase theke auth, db ar firestore er function gulo anchi
 import { auth, db } from '../firebase'; 
-import { doc, setDoc } from 'firebase/firestore'; 
+// Notun: getDoc import korlam, jate aage theke save ache kina check kora jay
+import { doc, setDoc, getDoc } from 'firebase/firestore'; 
 
 const RecipeDetails = () => {
   const { id } = useParams(); 
   const [recipeInfo, setRecipeInfo] = useState(null);
+  
+  // Notun: Save hoyeche kina tar track rakhar state
+  const [isSaved, setIsSaved] = useState(false); 
 
+  // 1. API theke recipe er details anar useEffect
   useEffect(() => {
     fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`)
       .then(res => res.json())
       .then(data => setRecipeInfo(data.meals[0]));
   }, [id]);
 
-  // Firestore-e Data Save korar magic function!
+  // 2. Notun: Database check kora je recipe ta aage thekei save kora ache kina
+  useEffect(() => {
+    const checkFavorite = async () => {
+      const user = auth.currentUser;
+      if (user) {
+        // Database e oi recipe tar location check korchi
+        const docRef = doc(db, 'users', user.uid, 'favorites', id);
+        const docSnap = await getDoc(docRef);
+        
+        // Jodi data thake, tarmane aagei save kora chilo
+        if (docSnap.exists()) {
+          setIsSaved(true); 
+        }
+      }
+    };
+    checkFavorite();
+  }, [id]);
+
   const saveToFavorites = async () => {
-    const user = auth.currentUser; // Check korchi ke login koreche
+    const user = auth.currentUser; 
     
     if (!user) {
       alert("Favorite-e save korte hole aage Login korte hobe!");
       return;
     }
 
+    // Jodi aage thekei saved thake, tahole ar kichu korbo na
+    if (isSaved) return;
+
     try {
-      // Database-e path toiri korchi: users -> (user_er_id) -> favorites -> (recipe_er_id)
       const favoriteRef = doc(db, 'users', user.uid, 'favorites', id);
-      
-      // Path-e data save korchi
       await setDoc(favoriteRef, {
         recipeId: id,
         title: recipeInfo.strMeal,
@@ -35,7 +56,9 @@ const RecipeDetails = () => {
         category: recipeInfo.strCategory
       });
       
-      alert("❤️ Recipe ti tomar Favorite-e save hoyeche!");
+      // Save success holei state change kore dicchi
+      setIsSaved(true); 
+      
     } catch (error) {
       console.error("Save korte kono shomossha hoyeche:", error);
     }
@@ -52,12 +75,17 @@ const RecipeDetails = () => {
           <span className="mr-2">←</span> Back to Home
         </Link>
 
-        {/* Notun: Save Button */}
+        {/* Notun: isSaved er upor vitti kore button er rong ar text poriborton */}
         <button 
           onClick={saveToFavorites}
-          className="px-5 py-2 bg-yellow-500 hover:bg-pink-600 text-white font-bold rounded-full shadow-md transition-transform transform hover:-translate-y-1"
+          disabled={isSaved} // Saved hoye gele button ta off (disable) kore dibo
+          className={`px-6 py-2 font-bold rounded-full shadow-md transition-all transform ${
+            isSaved 
+              ? "bg-gray-400 text-white cursor-not-allowed" // Saved thakle ei design
+              : "bg-pink-500 hover:bg-pink-600 text-white hover:-translate-y-1" // Save na thakle ei design
+          }`}
         >
-          ❤️ Save to Favorites
+          {isSaved ? "✔️ Saved" : "❤️ Save to Favorites"}
         </button>
       </div>
       
