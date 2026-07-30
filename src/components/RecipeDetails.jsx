@@ -85,7 +85,7 @@ const RecipeDetails = () => {
               : "bg-pink-500 hover:bg-pink-600 text-white hover:-translate-y-1" // Save na thakle ei design
           }`}
         >
-          {isSaved ? "✔️ Saved" : "❤️ Save to Favorites"}
+          {isSaved ? "✔️ Saved" : " Save to Favorites"}
         </button>
       </div>
       

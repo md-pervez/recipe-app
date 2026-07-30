@@ -57,7 +57,8 @@ const App = () => {
                 to="/login" 
                 className="px-5 py-2 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-lg transition-colors shadow-sm"
               >
-                Login / Sign Up
+                Login / Sign Up 
+            
               </Link>
             )}
           </div>

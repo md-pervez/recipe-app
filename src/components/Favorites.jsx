@@ -23,14 +23,14 @@ const Favorites = () => {
         
         const recipes = [];
         querySnapshot.forEach((doc) => {
-          recipes.push(doc.data()); 
+          recipes.push(doc.data());        
         });
         
         setFavRecipes(recipes);
       } catch (error) {
         console.error("Data an-te shomossha hoyeche:", error);
       } finally {
-        setLoading(false);
+        setLoading(false);        
       }
     };
 
