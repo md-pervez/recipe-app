@@ -1,15 +1,20 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-// 1. New: Bracket-er bhetor data gulo receive korlam
 const Home = ({ searchText, setSearchText, recipes, setRecipes }) => {
-  
- 
-
-  
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
 
+  // Notun: Amader quick category list
+  const categories = [
+    { name: 'Chicken', icon: '🐔' },
+    { name: 'Beef', icon: '🥩' },
+    { name: 'Dessert', icon: '🍰' },
+    { name: 'Vegetarian', icon: '🥗' },
+    { name: 'Seafood', icon: '🍤' }
+  ];
+
+  // Ager normal search function
   const findRecipes = () => {
     if (searchText.trim() === "") return;
     setLoading(true);
@@ -27,14 +32,32 @@ const Home = ({ searchText, setSearchText, recipes, setRecipes }) => {
         }
       });
   };
-// Notun: Enter button chaple ki hobe tar function
+
+  // Notun: Category button a click korle ei function ta cholbe
+  const fetchByCategory = (category) => {
+    setSearchText(""); // Search bar clear kore dibo
+    setLoading(true);
+    setError(false);
+
+    // Ekhane 'filter.php?c=' api bebohar kora hoyeche category-r jonno
+    fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?c=${category}`)
+      .then((response) => response.json())
+      .then((data) => {
+        setLoading(false);
+        if (data.meals) {
+          setRecipes(data.meals);
+        } else {
+          setRecipes([]);
+          setError(true);
+        }
+      });
+  };
+
   const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
       findRecipes();
     }
   };
-  
-// ...Tailwind er code 
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
@@ -47,8 +70,8 @@ const Home = ({ searchText, setSearchText, recipes, setRecipes }) => {
           <input 
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
-            onKeyDown={handleKeyDown} // Notun: ekhane function ta add korlam
-            placeholder="Write Food name Please (Like: chicken, beef)..." 
+            onKeyDown={handleKeyDown} 
+            placeholder="Khabarer nam likho (jemon: chicken, beef)..." 
             className="w-full md:w-96 px-5 py-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-400 shadow-sm text-gray-700"
           />
           <button 
@@ -58,12 +81,25 @@ const Home = ({ searchText, setSearchText, recipes, setRecipes }) => {
             Search
           </button>
         </div>
+
+        {/* Notun: Quick Category Buttons */}
+        <div className="flex flex-wrap justify-center gap-3 mt-8">
+          {categories.map((cat) => (
+            <button
+              key={cat.name}
+              onClick={() => fetchByCategory(cat.name)}
+              className="px-5 py-2 bg-white border border-teal-200 text-teal-700 font-semibold rounded-full hover:bg-teal-50 hover:border-teal-400 transition-all shadow-sm transform hover:scale-105"
+            >
+              <span className="mr-2">{cat.icon}</span> {cat.name}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {loading && <h3 className="text-center text-xl font-semibold text-gray-500 animate-pulse">Data Comes, Wait Please... ⏳</h3>}
+      {loading && <h3 className="text-center text-xl font-semibold text-gray-500 animate-pulse">Data ashtese, ektu wait koro... ⏳</h3>}
       {error && <h3 className="text-center text-xl font-bold text-red-500 bg-red-100 py-3 rounded-lg max-w-md mx-auto">Kono recipe pawa jayni! 😢</h3>}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mt-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mt-4">
         {recipes.map((recipe) => (
           <div key={recipe.idMeal} className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden border border-gray-100 flex flex-col">
             <img 
