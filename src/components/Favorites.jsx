@@ -77,9 +77,9 @@ const Favorites = () => {
 
       {favRecipes.length === 0 ? (
         <div className="text-center bg-white p-10 rounded-2xl shadow-sm border border-gray-100 mt-10">
-          <h2 className="text-2xl font-semibold text-gray-600 mb-4">Ekhono kono recipe save koro ni! 😢</h2>
+          <h2 className="text-2xl font-semibold text-gray-600 mb-4">No save any recipe! 😢</h2>
           <Link to="/" className="inline-block px-6 py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-lg transition-colors">
-            Khabar khujte Home page-e jao
+            Please go to Home page!
           </Link>
         </div>
       ) : (
